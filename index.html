@@ -29,13 +29,11 @@
 :root{--ink:#f5f7f6;--muted:rgba(245,247,246,.58);--bg:#0b0f0f;--b1:#2c8f7c;--b2:#3b55c4;--glass:rgba(255,255,255,.07);--edge:rgba(255,255,255,.16);--hi:rgba(255,255,255,.35);--line:rgba(255,255,255,.12);--chip:rgba(255,255,255,.1);--on-bg:#f5f7f6;--on-ink:#0b0f0f;--flight:#6cb6ff;--meal:#ffc266;--ibadah:#5eead4;--ziarah:#c4a1ff;--hotel:#8be28b;--umum:#cbd5d1;--p1:#ff8a8a;--p2:#ffd36b;--p3:#7fd0ff}
 :root[data-theme=light]{--ink:#0f1a19;--muted:rgba(15,26,25,.58);--bg:#eef3f2;--b1:#8fd9c6;--b2:#a9bbf5;--glass:rgba(255,255,255,.55);--edge:rgba(255,255,255,.95);--hi:#fff;--line:rgba(15,26,25,.1);--chip:rgba(255,255,255,.6);--on-bg:#0f1a19;--on-ink:#fff;--flight:#1a6fd1;--meal:#c27500;--ibadah:#0f8f7c;--ziarah:#7a45d6;--hotel:#2f8a2f;--umum:#5a6b66;--p1:#d93a3a;--p2:#b8860b;--p3:#0b86c4}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:130px;color-scheme:dark}
+html{-webkit-text-size-adjust:100%;overscroll-behavior-y:auto;color-scheme:dark}
 html[data-theme=light]{color-scheme:light}
 body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:300;color:var(--ink);background:var(--bg);min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);line-height:1.5;transition:background .3s,color .3s}
-body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none}
-body::before{width:55vmax;height:55vmax;left:-20vmax;top:-18vmax;background:var(--b1)}
-body::after{width:50vmax;height:50vmax;right:-18vmax;bottom:-18vmax;background:var(--b2)}
-.glass{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),0 12px 36px rgba(0,0,0,.14)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60vmax 60vmax at 0% 0%,var(--b1),transparent 70%),radial-gradient(55vmax 55vmax at 100% 100%,var(--b2),transparent 70%);opacity:.55;transform:translateZ(0)}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),0 12px 36px rgba(0,0,0,.14)}
 svg.i{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 header{max-width:960px;margin:0 auto;padding:24px 14px 10px}
 .hero{border-radius:28px;padding:28px 22px;position:relative}
@@ -53,7 +51,7 @@ h1 b{font-weight:300}
 button,.chip{font:inherit;font-size:.82rem;font-weight:400;color:var(--ink);cursor:pointer;white-space:nowrap;border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 14px;text-decoration:none;transition:.2s}
 button:hover,.chip:hover{background:var(--chip)}
 button.on{background:var(--ink);color:var(--on-ink);border-color:var(--ink);font-weight:700}
-main{max-width:960px;margin:0 auto;padding:6px 12px 50px;display:grid;gap:14px}
+main{max-width:960px;margin:0 auto;padding:6px 12px max(60px,calc(100vh - 360px));display:grid;gap:14px}
 .day{border-radius:26px;padding:20px 22px}
 .day h2{font-size:1.25rem;font-weight:700;letter-spacing:-.02em;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
 .day h2 span{font-size:.88rem;font-weight:300;color:var(--muted);letter-spacing:0}
@@ -80,14 +78,25 @@ main{max-width:960px;margin:0 auto;padding:6px 12px 50px;display:grid;gap:14px}
 .lg .tag{font-size:.64rem}
 .navw{display:flex;gap:6px;align-items:center;margin-top:6px}.navw .row{flex:1;margin:0}
 .ar{flex:none;width:34px;height:34px;padding:0;font-size:1.2rem;line-height:1;display:grid;place-items:center}
-.row{cursor:grab;scroll-behavior:auto;-webkit-overflow-scrolling:touch}.row.drag{cursor:grabbing;user-select:none}
+.row{touch-action:pan-x pan-y;overscroll-behavior-x:contain;cursor:grab;scroll-behavior:auto;-webkit-overflow-scrolling:touch}.row.drag{cursor:grabbing;user-select:none}
 .chip.cur{background:var(--ink);color:var(--on-ink);font-weight:700}
 @media(hover:none){.ar{display:none}}
+.clk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.ck{border-radius:16px;padding:6px 12px;background:var(--chip);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.cl{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ct{font-size:clamp(1.35rem,5.6vw,1.9rem);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:2px 0 1px}
+.ck:first-child .ct{color:var(--meal)}.ck:last-child .ct{color:var(--flight)}
+.cd{font-size:.7rem;font-weight:300;color:var(--muted)}
+@media(max-width:380px){.ck{padding:7px 8px}.cl{letter-spacing:.06em}}
 </style>
 </head>
 <body>
 <header><div class="hero glass"><button id="tg" class="glass" aria-label="Ganti tema"></button><small>PONDOK PESANTREN WALI SONGO</small><h1>Jadwal <b>Perjalanan</b> Umrah</h1><p>2 – 19 Desember 2026 · Situbondo → Jeddah → Makkah → Madinah → Situbondo</p></div></header>
 <div class="bar"><div class="glass">
+<div class="clk" id="clk">
+<div class="ck"><span class="cl">WAS · Saudi</span><b class="ct" id="tw">--:--:--</b><span class="cd" id="dw"></span></div>
+<div class="ck"><span class="cl">WIB · Indonesia</span><b class="ct" id="ti">--:--:--</b><span class="cd" id="di"></span></div>
+</div>
 <div class="row" id="pf"></div>
 <div class="navw"><button class="ar" id="pv" aria-label="Sebelumnya">‹</button><div class="row" id="nav"></div><button class="ar" id="nx" aria-label="Berikutnya">›</button></div>
 </div></div>
@@ -217,14 +226,14 @@ const pf=$('#pf'),nav=$('#nav'),main=$('#main');
 [['all','Semua'],['1','Pesawat 1'],['2','Pesawat 2'],['3','Pesawat 3']].forEach(([k,v])=>{
  const b=document.createElement('button');b.textContent=v;b.className=k==='all'?'on':'';
  b.onclick=()=>{cur=k;[...pf.children].forEach(x=>x.classList.toggle('on',x===b));render()};pf.append(b)});
-D.forEach((x,i)=>{const a=document.createElement('a');a.className='chip';a.id='c'+i;a.href='#h'+i;a.textContent=x.d.replace(/^\w+, /,'')+' Des';nav.append(a)});
+D.forEach((x,i)=>{const a=document.createElement('button');a.type='button';a.className='chip';a.id='c'+i;a.textContent=x.d.replace(/^\w+, /,'');a.onclick=()=>go(i);nav.append(a)});
 const kn={flight:'Penerbangan',meal:'Makan',ibadah:'Ibadah',ziarah:'Ziarah',hotel:'Hotel/Transit',umum:'Umum'};
 function render(){
  main.innerHTML='';
  D.forEach((x,i)=>{
   const ev=x.e.filter(e=>cur==='all'||e[3].includes(cur));
   const sec=document.createElement('section');sec.className='day glass';sec.id='h'+i;
-  sec.innerHTML=`<h2>${x.d} Desember 2026 <span>${x.l}</span></h2>`;
+  sec.innerHTML=`<h2>${x.d.replace(' Des',' Desember 2026')} <span>${x.l}</span></h2>`;
   ev.forEach(e=>{const t=e[0].split(' ');const hasZ=/WAS|WIB/.test(e[0]);
    const time=hasZ?`${t[0]}<i>${t[1]}</i>`:(e[0]||'—');
    const tg=e[3]===A?'':e[3].split('').map(n=>`<span class="tag p${n}">Pesawat ${n}</span>`).join('');
@@ -234,7 +243,7 @@ function render(){
   if(!ev.length)sec.classList.add('hide');
   main.append(sec)});
  [...nav.children].forEach((c,i)=>c.classList.toggle('hide',main.children[i].classList.contains('hide')));
- if(typeof watch==='function')watch();
+ if(typeof spy==='function'){curI=-2;spy()}
 }
 render();
 
@@ -249,9 +258,26 @@ document.querySelectorAll('.row').forEach(r=>{
 });
 const step=d=>nav.scrollBy({left:d*nav.clientWidth*.7,behavior:'smooth'});
 document.getElementById('pv').onclick=()=>step(-1);document.getElementById('nx').onclick=()=>step(1);
-// tandai tanggal yang sedang dilihat
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const c=document.getElementById('c'+en.target.id.slice(1));[...nav.children].forEach(x=>x.classList.toggle('cur',x===c));c.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}}),{rootMargin:'-140px 0px -65% 0px'});
-var watch=()=>{io.disconnect();[...main.children].forEach(x=>io.observe(x))};watch();
+// pindah ke tanggal & penanda tanggal aktif
+var curI=-2,lock=0,tk=0;
+function off(){return document.querySelector('.bar').offsetHeight+10}
+function vis(i){return !main.children[i].classList.contains('hide')}
+function setActive(i){[...nav.children].forEach((c,j)=>c.classList.toggle('cur',j===i));const c=nav.children[i];if(!c)return;
+ const l=nav.scrollLeft+c.getBoundingClientRect().left-nav.getBoundingClientRect().left-(nav.clientWidth-c.offsetWidth)/2;nav.scrollTo({left:l,behavior:'smooth'})}
+function go(i){if(!vis(i))return;lock=Date.now()+1000;curI=i;setActive(i);
+ scrollTo({top:Math.max(0,main.children[i].getBoundingClientRect().top+scrollY-off()),behavior:'smooth'})}
+function spy(){const o=off()+30;let a=-1;
+ [...main.children].forEach((x,i)=>{if(vis(i)&&x.getBoundingClientRect().top<=o)a=i});
+ if(a<0)a=[...main.children].findIndex((x,i)=>vis(i));
+ if(a!==curI){curI=a;setActive(a)}}
+addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;if(Date.now()>lock)spy()})},{passive:true});
+spy();
+
+// jam realtime WAS & WIB
+const mk=z=>[new Intl.DateTimeFormat('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}),new Intl.DateTimeFormat('id-ID',{timeZone:z,weekday:'short',day:'numeric',month:'short'})];
+const Z=[['tw','dw',mk('Asia/Riyadh')],['ti','di',mk('Asia/Jakarta')]];
+function tick(){const n=new Date();Z.forEach(([t,d,f])=>{document.getElementById(t).textContent=f[0].format(n);document.getElementById(d).textContent=f[1].format(n)})}
+tick();setInterval(tick,1000);
 </script>
 </body>
 </html>
